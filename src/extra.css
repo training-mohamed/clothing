@@ -1,0 +1,112 @@
+/* ================= app shell ================= */
+#headwrap{position:sticky; top:0; z-index:40; background:#fff; box-shadow:0 1px 0 #efe4ea}
+.appbar .in{max-width:640px; margin:0 auto; display:flex; align-items:center; gap:8px; padding:9px var(--pad) 7px var(--dead)}
+.tabbar .in{max-width:640px; margin:0 auto; display:flex; gap:2px; padding:0 6px 0 calc(var(--dead) - 20px); overflow-x:auto; scrollbar-width:none}
+.tabbar .in::-webkit-scrollbar{display:none}
+.tabbtn{flex:1 0 auto; border:0; background:transparent; padding:7px 6px 8px; font-size:12px; color:#6b6b6b; border-bottom:3px solid transparent; cursor:pointer; white-space:nowrap}
+.tabbtn.on{color:var(--pink-d); border-bottom-color:var(--pink); font-weight:700}
+#headwrap .brand h1{font-size:17px}
+
+/* ================= orders list ================= */
+.orow{display:flex; gap:10px; align-items:center; width:100%; text-align:right; border:1px solid #e6dde2; border-right:4px solid var(--pink); background:#fff; border-radius:12px; padding:10px 12px; cursor:pointer}
+.orow:active{background:#fdf6fa}
+.obody{flex:1; min-width:0}
+.oname{font-size:14.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.osub{font-size:11.5px; color:var(--ink-2); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.oend{text-align:left; flex:0 0 auto}
+.ototal{font-size:14.5px; font-weight:700; white-space:nowrap}
+.orest{font-size:11px; color:var(--pink-d); margin-top:3px; white-space:nowrap}
+.ochip{display:inline-block; font-size:10.5px; padding:2px 7px; border-radius:20px; border:1px solid; margin-top:5px}
+.st-under{color:#8a5a00; background:#fff6e0; border-color:#e8c98a}
+.st-ready{color:#0a6b4a; background:#e6f7ef; border-color:#9dd8bf}
+.st-delivered{color:#3a3a3a; background:#f0f0f0; border-color:#d8d8d8}
+.st-canceled{color:#a11; background:#fdecec; border-color:#f0b4b4}
+
+/* ================= models ================= */
+.mrow{display:flex; gap:10px; align-items:center; width:100%; text-align:right; border:1px solid #e6dde2; background:#fff; border-radius:12px; padding:9px 11px; cursor:pointer}
+.mrow:active{background:#fdf6fa}
+.mthumb{flex:0 0 auto; width:58px; height:58px; border-radius:10px; border:1px solid #e6dde2; overflow:hidden; background:#faf7f8; display:grid; place-items:center; color:#c9b3c0; font-size:11px}
+.mthumb img{width:100%; height:100%; object-fit:cover; display:block}
+.mbody{flex:1; min-width:0}
+.mname{font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.msub{font-size:11.5px; color:var(--ink-2); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mend{flex:0 0 auto; text-align:left}
+.mprice{font-size:13px; font-weight:700; white-space:nowrap}
+.mstock{font-size:11px; color:var(--ink-2); margin-top:3px; white-space:nowrap}
+.mstock.low{color:#a11; font-weight:700}
+
+/* ================= stock ================= */
+.stockcard{border:1px solid #e6dde2; border-radius:12px; background:#fff; margin-bottom:10px; overflow:hidden}
+.stockcard .sch{display:flex; align-items:center; gap:8px; background:var(--pink-wash); border-bottom:1px solid var(--pink-rule); padding:7px 10px; cursor:pointer}
+.stockcard .sch .snm{flex:1; min-width:0; font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stockcard .sch .sco{font-size:11px; color:var(--ink-2)}
+.stockcard .sch .stot{font-size:12px; font-weight:700; color:var(--pink-d); white-space:nowrap}
+.sline{display:flex; align-items:center; gap:8px; padding:6px 10px; border-bottom:1px solid #f1e8ed}
+.sline:last-child{border-bottom:0}
+.sline .sl{flex:1; min-width:0; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sline .sl b{font-weight:700}
+.sline.low .sl{color:#a11}
+.sline .sq{display:flex; align-items:center; gap:0; border:1px solid #e0d3da; border-radius:9px; overflow:hidden; background:#fff}
+.sline .sq button{width:32px; height:32px; border:0; background:#fff; font-size:17px; line-height:1; color:var(--pink-d); cursor:pointer; padding:0}
+.sline .sq button:active{background:var(--pink-wash)}
+.sline .sq input{width:46px; height:32px; border:0; border-inline:1px solid #eee; text-align:center; font-size:13px; font-weight:700; outline:none; background:#fff}
+.sline .sq input:focus{background:#fff6fb}
+.warnchip{display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:20px; background:#fdecec; color:#a11; border:1px solid #f0b4b4; white-space:nowrap}
+
+/* ================= showroom ================= */
+.drow{display:flex; gap:10px; align-items:center; width:100%; text-align:right; border:1px solid #e6dde2; background:#fff; border-radius:12px; padding:10px 12px; cursor:pointer}
+.drow:active{background:#fdf6fa}
+.drow .dq{flex:0 0 auto; min-width:46px; text-align:center; border:1px solid var(--pink-rule); background:var(--pink-wash); color:var(--pink-d); border-radius:10px; padding:6px 8px; font-weight:700; font-size:14px}
+.drow .dq small{display:block; font-size:9.5px; font-weight:400; color:var(--ink-2)}
+
+/* ================= accounts ================= */
+.cards{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px}
+.card{border:1px solid #e6dde2; border-radius:12px; background:#fff; padding:10px 12px}
+.card .cl{font-size:11.5px; color:var(--ink-2)}
+.card .cv{font-size:17px; font-weight:700; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.card.pink{background:var(--pink-wash); border-color:var(--pink-rule)}
+.card.pink .cv{color:var(--pink-d)}
+.card.wide{grid-column:1 / -1}
+.statusline{display:flex; align-items:center; gap:8px; padding:8px 2px; border-bottom:1px solid #f1e8ed; font-size:13px}
+.statusline:last-child{border-bottom:0}
+.statusline .sv{margin-inline-start:auto; font-weight:700}
+
+/* ================= chips (colours / sizes) ================= */
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.chip{display:inline-flex; align-items:center; gap:5px; border:1px solid var(--pink-rule); background:var(--pink-wash); color:var(--pink-d); border-radius:20px; padding:4px 10px; font-size:12.5px}
+.chip button{border:0; background:transparent; color:inherit; font-size:15px; line-height:1; padding:0; cursor:pointer}
+.addrow{display:flex; gap:6px; margin-top:8px}
+.addrow input{flex:1; min-width:0; border:1px solid #e0d3da; border-radius:9px; padding:8px 10px; font-size:13px; outline:none; background:#fff}
+.addrow input:focus{border-color:var(--pink)}
+.addrow button{flex:0 0 auto; border:1px solid var(--pink); background:var(--pink); color:#fff; border-radius:9px; padding:8px 14px; font-size:13px; font-weight:700; cursor:pointer}
+
+/* ================= item cards in an order ================= */
+.item .ih .itp{margin-inline-start:auto; display:flex; gap:6px}
+.item .ih .chg{border:1px solid var(--pink-rule); background:#fff; color:var(--pink-d); border-radius:8px; font-size:11px; padding:3px 8px; cursor:pointer}
+.item .ib .ln label{min-width:70px}
+
+/* ================= picker modal ================= */
+.pickbox{background:#fff; width:100%; max-width:640px; border-radius:16px 16px 0 0; padding:12px 14px calc(14px + env(safe-area-inset-bottom)); max-height:82vh; display:flex; flex-direction:column}
+.pickbox .pttl{font-weight:700; font-size:15px; margin-bottom:8px}
+.pickbox .psearch{display:flex; align-items:center; gap:8px; border:1.5px solid #d9cbd3; border-radius:10px; padding:0 10px; margin-bottom:8px}
+.pickbox .psearch input{flex:1; border:0; outline:none; padding:10px 0; font-size:13.5px; background:transparent}
+.picklist{overflow:auto; -webkit-overflow-scrolling:touch}
+.pickrow{display:flex; gap:10px; align-items:center; width:100%; text-align:right; border:0; border-bottom:1px solid #f1e8ed; background:#fff; padding:10px 2px; cursor:pointer; font-size:13.5px}
+.pickrow:active{background:#fdf6fa}
+.pickrow .pn{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pickrow .pc{font-size:11.5px; color:var(--ink-2); white-space:nowrap}
+
+/* ================= misc ================= */
+.sumline{display:flex; align-items:baseline; gap:6px; padding:6px 0; font-size:13.5px; border-bottom:1px solid #f1e8ed}
+.sumline .sv{margin-inline-start:auto; font-weight:700; white-space:nowrap}
+.sumline.big{font-size:15px}
+.sumline.big .sv{color:var(--pink-d)}
+.two{display:flex; gap:8px}
+.two > *{flex:1; min-width:0}
+.hint{font-size:11.5px; color:var(--ink-2); line-height:1.8; margin:6px 2px 0}
+.tag{display:inline-block; font-size:10.5px; border:1px solid #e0d3da; border-radius:20px; padding:1px 8px; color:var(--ink-2)}
+.secbox{border:1.5px solid #2b2b2b; border-radius:12px; padding:4px 10px 8px; margin-bottom:10px}
+.sectitle{font-size:12px; font-weight:700; color:#111; margin:0 0 6px}
+
+.oname,.osub,.ototal,.orest,.mname,.msub,.mprice,.mstock{display:block}
+.sline .sl{display:block}

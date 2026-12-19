@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<script>(function(){
+  function spare(){ try { history.pushState({ lc: 'spare' }, ''); } catch (e) {} }
+  try {
+    if (!history.state || !history.state.lc) { history.replaceState({ lc: 'base' }, ''); }
+    if (!history.state || history.state.lc !== 'spare') { spare(); }
+  } catch (e) {}
+  window.addEventListener('popstate', function () {
+    if (!window.__lcReady) { spare(); }
+  });
+})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ALX</title>
+<meta name="theme-color" content="#E3127E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ALX">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon64.png">
+<link rel="apple-touch-icon" href="./icon192.png">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>

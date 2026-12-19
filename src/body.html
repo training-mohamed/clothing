@@ -1,0 +1,309 @@
+<div id="headwrap">
+  <div class="appbar"><div class="in">
+    <div class="brand">
+      <img class="logo" id="logoImg" width="42" height="42" alt="شعار الشركة" src="">
+      <div style="min-width:0">
+        <h1 id="companyName">ALX</h1>
+        <div class="sub" id="countLabel">إدارة الموديلات والمخزون والأوردرات</div>
+      </div>
+    </div>
+    <button class="iconbtn" id="gear" aria-label="الإعدادات">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1 2 2 0 1 1 14 4.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4 1.7 1.7 0 0 0-1.6 1z"/>
+      </svg>
+    </button>
+  </div></div>
+  <div class="tabbar"><div class="in">
+    <button class="tabbtn on" data-tab="orders">الأوردرات</button>
+    <button class="tabbtn" data-tab="models">الموديلات</button>
+    <button class="tabbtn" data-tab="stock">المخزون</button>
+    <button class="tabbtn" data-tab="showroom">المعرض</button>
+    <button class="tabbtn" data-tab="accounts">الحساب</button>
+  </div></div>
+</div>
+
+<section id="tab-orders" class="view">
+  <div class="due" id="backupNudge" hidden style="background:#fff6e5;border-color:#e8c98a"></div>
+  <div class="due" id="spaceWarn" hidden style="background:#fff6e5;border-color:#e8c98a"></div>
+  <div class="searchbar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round" style="flex:0 0 auto">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    </svg>
+    <input id="q" type="search" autocomplete="off" placeholder="ابحث برقم الأوردر أو اسم العميل أو الموديل">
+    <button class="x" id="clearQ" hidden aria-label="مسح">×</button>
+  </div>
+  <div class="list" id="orderList"></div>
+  <div class="empty" id="orderEmpty" hidden>مفيش أوردرات لسه.<br>دوس على <b>+</b> تحت عشان تضيف أول أوردر.</div>
+  <div class="buildline" id="buildLine"></div>
+  <button class="fab" id="fab" aria-label="إضافة">+</button>
+</section>
+
+<section id="tab-models" class="view" hidden>
+  <div class="searchbar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round" style="flex:0 0 auto">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    </svg>
+    <input id="qModels" type="search" autocomplete="off" placeholder="ابحث بكود الموديل أو اسمه">
+    <button class="x" id="clearQM" hidden aria-label="مسح">×</button>
+  </div>
+  <div class="list" id="modelList"></div>
+  <div class="empty" id="modelEmpty" hidden>مفيش موديلات لسه.<br>دوس على <b>+</b> تحت عشان تضيف أول موديل.</div>
+</section>
+
+<section id="tab-stock" class="view" hidden>
+  <div class="seg" id="stockSeg" style="margin-bottom:10px">
+    <button data-f="all" class="on">كل الموديلات</button>
+    <button data-f="low">قرب يخلص</button>
+  </div>
+  <div id="stockList"></div>
+  <div class="empty" id="stockEmpty" hidden>مفيش مخزون لسه.<br>ضيف موديل الأول، وبعدين اكتب الكمية اللي عندك.</div>
+</section>
+
+<section id="tab-showroom" class="view" hidden>
+  <div class="due" id="delSummary" style="background:#FCE4F1;border-color:#E79CC2"></div>
+  <div class="list" id="delList"></div>
+  <div class="empty" id="delEmpty" hidden>مفيش حاجة اتسلمت للمعرض لسه.<br>دوس على <b>+</b> عشان تسجل أول تسليم.</div>
+</section>
+
+<section id="tab-accounts" class="view" hidden>
+  <div class="seg" id="accSeg" style="margin-bottom:12px">
+    <button data-per="month" class="on">الشهر ده</button>
+    <button data-per="last">الشهر اللي فات</button>
+    <button data-per="all">الكل</button>
+  </div>
+  <div class="cards" id="accCards"></div>
+  <div class="secttl">الأوردرات حسب الحالة</div>
+  <div id="accStatus"></div>
+  <div class="secttl">أكتر موديلات مطلوبة</div>
+  <div id="accModels"></div>
+</section>
+
+<section id="sheet" class="view" hidden>
+  <div class="sheetbar">
+    <button class="back" id="backOrder">› كل الأوردرات</button>
+    <div class="sp"></div>
+    <button class="back danger" id="delOrder">حذف</button>
+  </div>
+  <div class="btns" style="margin:0 0 6px">
+    <button id="orderPdfShare">مشاركة</button>
+    <button id="orderPdfSave">حفظ</button>
+  </div>
+  <div class="mini" style="text-align:center; margin-bottom:14px">ورقة الأوردر بتطلع PDF — «مشاركة» تبعتها، و«حفظ» بتنزلها على تليفونك.</div>
+
+  <div class="secbox">
+    <div class="ln"><label>رقم الأوردر</label><input data-k="number" inputmode="numeric"></div>
+    <div class="ln"><label>اسم العميل</label><input data-k="customerName"></div>
+    <div class="ln"><label>رقم الهاتف</label><input data-k="phone" type="tel" inputmode="tel"></div>
+    <div class="ln"><label>العنوان</label><textarea data-k="address" rows="2"></textarea></div>
+    <div class="ln"><label>تاريخ الأوردر</label><input data-k="date" type="date"></div>
+  </div>
+
+  <div class="secttl">الموديلات</div>
+  <div id="orderItems"></div>
+  <button class="add" id="addItemBtn">+ إضافة موديل</button>
+
+  <div class="secttl">الحساب</div>
+  <div class="secbox">
+    <div class="sumline"><span>مجموع الموديلات</span><span class="sv" id="sumBase">0</span></div>
+    <div class="ln"><label>الخصم</label><input data-k="discount" inputmode="decimal"></div>
+    <div class="ln"><label>الإجمالي</label><input data-k="total" inputmode="decimal"></div>
+    <div class="ln"><label>العربون المدفوع</label><input data-k="deposit" inputmode="decimal"></div>
+    <div class="sumline big"><span>المتبقي على العميل</span><span class="sv" id="sumDue">0</span></div>
+    <div class="hint" id="orderTotNote">الإجمالي بيتحسب لوحده من الموديلات ناقص الخصم، وتقدر تكتبه بإيدك.</div>
+    <button class="phbtn" id="resetTotal" style="margin-top:8px; width:100%" hidden>رجّع الحساب التلقائي</button>
+  </div>
+
+  <div class="secttl">حالة الأوردر</div>
+  <div class="seg" id="statusSeg">
+    <button data-st="under" class="on">تحت التنفيذ</button>
+    <button data-st="ready">جاهز</button>
+    <button data-st="delivered">اتسلّم</button>
+    <button data-st="canceled">ملغي</button>
+  </div>
+
+  <div class="secttl">ملاحظات</div>
+  <div class="secbox">
+    <div class="ln"><label style="min-width:0">ملاحظات</label><textarea data-k="notes" rows="3"></textarea></div>
+  </div>
+  <div class="buildline" style="padding-bottom:40px">الإصدار <span class="verline">1</span></div>
+</section>
+
+<section id="vModel" class="view" hidden>
+  <div class="sheetbar">
+    <button class="back" id="backModel">› كل الموديلات</button>
+    <div class="sp"></div>
+    <button class="back danger" id="delModel">حذف</button>
+  </div>
+  <div class="secbox">
+    <div class="ln"><label>كود الموديل</label><input data-k="code" autocomplete="off" spellcheck="false"></div>
+    <div class="ln"><label>اسم الموديل</label><input data-k="name"></div>
+    <div class="two">
+      <div class="ln"><label>سعر البيع</label><input data-k="price" inputmode="decimal"></div>
+      <div class="ln"><label>التكلفة</label><input data-k="cost" inputmode="decimal"></div>
+    </div>
+  </div>
+
+  <div class="secttl">الألوان</div>
+  <div class="chips" id="modelColors"></div>
+  <div class="addrow"><input id="colorIn" placeholder="اكتب لون، مثال: أحمر"><button id="colorAdd">إضافة</button></div>
+
+  <div class="secttl">المقاسات</div>
+  <div class="chips" id="modelSizes"></div>
+  <div class="addrow"><input id="sizeIn" placeholder="اكتب مقاس، مثال: M"><button id="sizeAdd">إضافة</button></div>
+
+  <div class="secttl">صور الموديل</div>
+  <div class="gallery" id="modelPhotos"></div>
+  <button class="add addphoto" id="addPhotoBtn">+ إضافة صورة</button>
+
+  <div class="secttl">الكمية في المخزن</div>
+  <div id="modelStock"></div>
+  <div class="hint">الكمية دي هي اللي في مخزن الشركة. لما تسلّم للمعرض بتتخصم لوحدها (لو الخصم مفعّل في التسليم).</div>
+
+  <div class="secttl">ملاحظات</div>
+  <div class="secbox"><div class="ln"><label style="min-width:0">ملاحظات</label><textarea data-k="notes" rows="2"></textarea></div></div>
+  <div class="buildline" style="padding-bottom:40px">الإصدار <span class="verline">1</span></div>
+</section>
+
+<section id="vDelivery" class="view" hidden>
+  <div class="sheetbar">
+    <button class="back" id="backDel">› المعرض</button>
+    <div class="sp"></div>
+    <button class="back danger" id="delDel">حذف</button>
+  </div>
+  <div class="secbox">
+    <div class="ln"><label>الموديل</label><select id="delModelSel"></select></div>
+    <div class="ln"><label>اللون</label><select id="delColorSel"></select></div>
+    <div class="ln"><label>المقاس</label><select id="delSizeSel"></select></div>
+    <div class="ln"><label>العدد</label><input data-k="qty" inputmode="numeric"></div>
+    <div class="ln"><label>تاريخ التسليم</label><input data-k="date" type="date"></div>
+    <div class="ln"><label>سعر القطعة</label><input data-k="price" inputmode="decimal"></div>
+    <div class="ln"><label>ملاحظات</label><textarea data-k="notes" rows="2"></textarea></div>
+  </div>
+  <div class="secbox">
+    <div class="setrow"><input type="checkbox" id="delDeduct" checked style="width:18px;height:18px"><label for="delDeduct" style="font-size:13px">اخصم الكمية دي من المخزون</label></div>
+    <div class="hint" id="delStockHint"></div>
+  </div>
+  <div class="buildline" style="padding-bottom:40px">الإصدار <span class="verline">1</span></div>
+</section>
+
+<section id="settings" class="view" hidden>
+  <div class="sheetbar"><button class="back" id="back3">› رجوع</button></div>
+
+  <div class="secttl" style="margin-top:4px">اللغة</div>
+  <div class="seg" id="langSeg">
+    <button class="langbtn" data-lang="ar">العربية</button>
+    <button class="langbtn" data-lang="en">English</button>
+  </div>
+
+  <div class="secttl" style="margin-top:18px">حجم الخط</div>
+  <div class="seg" id="fsSeg">
+    <button class="fsbtn" data-fs="sm">أصغر</button>
+    <button class="fsbtn" data-fs="md">عادي</button>
+    <button class="fsbtn" data-fs="lg">أكبر</button>
+  </div>
+  <div class="mini" style="margin-top:8px">الخط بيتغير في التطبيق كله، والاختيار بيفضل محفوظ.</div>
+
+  <div class="secttl" style="margin-top:18px">بيانات الشركة على الورق</div>
+  <div class="mini" style="margin-bottom:8px">اللي تكتبه هنا بيطلع في أول ورقة الأوردر اللي بتبعتها للعميل أو للمصنع.</div>
+  <div class="lines">
+    <div class="ln"><label>اسم الشركة</label><input id="coName" autocomplete="off"></div>
+    <div class="ln"><label>التليفون</label><input id="coPhone" autocomplete="off"></div>
+    <div class="ln"><label>العنوان</label><input id="coAddr" autocomplete="off"></div>
+  </div>
+  <div class="photo" style="margin-top:10px">
+    <div class="thumb" id="coLogoBox"><img id="coLogoImg" alt="لوجو الشركة" hidden></div>
+    <div class="ph-btns">
+      <button class="phbtn" id="coLogoPick">تغيير اللوجو</button>
+      <button class="phbtn danger" id="coLogoDel">مسح اللوجو</button>
+    </div>
+  </div>
+
+  <div class="secttl" style="margin-top:18px">المخزون</div>
+  <div class="lines">
+    <div class="ln"><label>حد التنبيه</label><input id="lowStock" inputmode="numeric"></div>
+  </div>
+  <div class="mini" style="margin-top:6px">لما الكمية توصل للرقم ده أو أقل، بيتحط عليها تنبيه إنها قربت تخلص.</div>
+
+  <div class="secttl" style="margin-top:18px">النسخ الاحتياطي</div>
+  <div class="due" id="backupInfo" style="background:#fff;border-color:#e0d3da"></div>
+  <div class="btns col" style="margin-top:10px">
+    <button id="backupBtn">نسخة احتياطية</button>
+    <button id="restoreBtn">استرجاع نسخة</button>
+    <button id="setBackupFileBtn">حفظ نسخة كملف على تليفونك</button>
+    <button id="setRestoreFileBtn">استرجاع من ملف على تليفونك</button>
+  </div>
+  <input id="restoreInput" type="file" accept="application/json,.json" hidden>
+
+  <div class="secttl" style="margin-top:18px">النسخ على درايف</div>
+  <div class="mini driveWho"></div>
+  <div class="mini driveInfo" style="margin-top:4px"></div>
+  <div class="btns col" style="margin-top:10px">
+    <button class="driveSignIn">تسجيل الدخول بجوجل</button>
+    <button class="driveBackupBtn">نسخة احتياطية على درايف</button>
+    <button class="driveRestoreBtn">استرجاع من درايف</button>
+    <button class="driveSwitchBtn">تغيير حساب جوجل درايف</button>
+  </div>
+  <div class="mini" style="margin-top:8px">النسخة بتروح لحسابك انت على درايف، في فولدر «الشركة». التطبيق مش بيشوف أي ملف تاني في درايفك.</div>
+
+  <div class="secttl" style="margin-top:18px">النسخة والتخزين</div>
+  <div class="mini" id="spaceInfo"></div>
+  <div class="mini" id="diag" style="margin-top:6px"></div>
+  <div class="btns col" style="margin-top:10px">
+    <button id="checkUpdateBtn">تحقق من التحديث</button>
+  </div>
+  <div class="mini" style="margin-top:6px">لو التطبيق مش واخد آخر تحديث، دوس هنا: بيمسح الكاش ويجيب النسخة الجديدة.</div>
+</section>
+
+<div class="cam" id="camView" hidden>
+  <div class="camtop">
+    <button id="camClose" aria-label="إغلاق">✕</button>
+    <div class="camttl">تصوير</div>
+  </div>
+  <video id="camVideo" playsinline autoplay muted></video>
+  <div class="cambar"><button id="camShutter" aria-label="التصوير"><span></span></button></div>
+  <div class="cammsg" id="camMsg" hidden></div>
+</div>
+
+<div class="drv" id="docChoice" hidden>
+  <div class="drvbox">
+    <div class="drvttl">إضافة صورة</div>
+    <div class="drvsub">صوّر دلوقتي بالكاميرا، أو اختار صورة موجودة على تليفونك.</div>
+    <button class="add" id="docCamBtn">تصوير بالكاميرا</button>
+    <button class="add" id="docGalBtn" style="margin-top:8px">اختيار من الجهاز</button>
+    <div class="btns"><button id="docChoiceClose">إلغاء</button></div>
+  </div>
+</div>
+
+<div class="drv" id="picker" hidden>
+  <div class="pickbox">
+    <div class="pttl">اختار موديل</div>
+    <div class="psearch">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round" style="flex:0 0 auto"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="pickerSearch" placeholder="ابحث بالكود أو الاسم" autocomplete="off">
+    </div>
+    <div class="picklist" id="pickerList"></div>
+    <div class="btns"><button id="pickerClose">إغلاق</button></div>
+  </div>
+</div>
+
+<div class="drv" id="driveList" hidden>
+  <div class="drvbox">
+    <div class="drvttl" id="driveListTitle">النسخ على درايف</div>
+    <div class="drvsub">اختار النسخة اللي عايز ترجعها. الاسترجاع بيبدّل كل اللي على التطبيق دلوقتي باللي في النسخة.</div>
+    <div id="driveFiles"></div>
+    <div class="btns"><button id="driveListClose">إغلاق</button></div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer" hidden>
+  <img id="viewerImg" alt="">
+  <div class="vbar">
+    <button class="del" id="vDel">حذف الصورة</button>
+    <button id="vClose">إغلاق</button>
+  </div>
+</div>
+
+<div class="scrolldiag" id="scrollDiag"></div>
+<div class="pdfprog" id="pdfProg"></div>
+<input id="docInput" type="file" accept="image/*" hidden>
