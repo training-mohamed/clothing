@@ -147,7 +147,7 @@ async function pdfRenderOrder(o) {
   newPage();
   const headImg = await pdfLoadImg(logoSrc());
   if (headImg && headImg.width) {
-    const lw = Math.min(CW, 340);
+    const lw = Math.min(CW, 310);
     const lh = Math.round(headImg.height * lw / headImg.width);
     ctx.drawImage(headImg, Math.round((W - lw) / 2), y, lw, lh);
     y += lh + 8;
@@ -221,7 +221,7 @@ async function pdfRenderOrder(o) {
   ctx.fillText('الإجمالي: ' + money(total) + EG, W - M - 24, y + 26);
   ctx.fillText('العربون المدفوع: ' + money(paid) + EG, W - M - 24, y + 74);
   setFont(34, true); ctx.fillStyle = '#B00A60';
-  ctx.fillText('المتبقي: ' + money(due) + EG, W - M - 24, y + 128);
+  ctx.fillText((due < 0 ? 'مدفوع زيادة: ' : 'المتبقي: ') + money(Math.abs(due)) + EG, W - M - 24, y + 128);
   ctx.textAlign = 'right';
   y += boxH + 20;
 

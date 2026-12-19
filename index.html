@@ -906,8 +906,8 @@ const FR = [
   ['آخر نسخة على درايف: ', 'Last Drive backup: ']
 ];
 /* ================= ALX — core ================= */
-const BUILD = 'alx-v3';
-const APP_VERSION = 3;
+const BUILD = 'alx-v4';
+const APP_VERSION = 4;
 const NAV_KEY = 'alx.nav';
 let navSaveT = null;
 const LOGO_URL = './logo.png';
@@ -2191,7 +2191,7 @@ function updateOrderTotals() {
   const o = curOrder; if (!o) return;
   const base = orderBase(o), total = orderTotal(o), due = total - numVal(o.deposit);
   const sb = $('#sumBase'); if (sb) sb.textContent = money(base) + EG;
-  const sd = $('#sumDue'); if (sd) sd.textContent = money(due) + EG;
+  const sd = $('#sumDue'); if (sd) sd.textContent = due < 0 ? 'مدفوع زيادة ' + money(-due) + EG : money(due) + EG;
   const ti = $('#sheet [data-k="total"]');
   if (ti && !o.totalEdited) ti.value = plain(Math.max(0, base - numVal(o.discount)));
   const rt = $('#resetTotal'); if (rt) rt.hidden = !o.totalEdited;
@@ -2624,7 +2624,7 @@ async function pdfRenderOrder(o) {
   newPage();
   const headImg = await pdfLoadImg(logoSrc());
   if (headImg && headImg.width) {
-    const lw = Math.min(CW, 340);
+    const lw = Math.min(CW, 310);
     const lh = Math.round(headImg.height * lw / headImg.width);
     ctx.drawImage(headImg, Math.round((W - lw) / 2), y, lw, lh);
     y += lh + 8;
@@ -2698,7 +2698,7 @@ async function pdfRenderOrder(o) {
   ctx.fillText('الإجمالي: ' + money(total) + EG, W - M - 24, y + 26);
   ctx.fillText('العربون المدفوع: ' + money(paid) + EG, W - M - 24, y + 74);
   setFont(34, true); ctx.fillStyle = '#B00A60';
-  ctx.fillText('المتبقي: ' + money(due) + EG, W - M - 24, y + 128);
+  ctx.fillText((due < 0 ? 'مدفوع زيادة: ' : 'المتبقي: ') + money(Math.abs(due)) + EG, W - M - 24, y + 128);
   ctx.textAlign = 'right';
   y += boxH + 20;
 

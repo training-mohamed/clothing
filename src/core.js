@@ -1,6 +1,6 @@
 /* ================= ALX — core ================= */
-const BUILD = 'alx-v3';
-const APP_VERSION = 3;
+const BUILD = 'alx-v4';
+const APP_VERSION = 4;
 const NAV_KEY = 'alx.nav';
 let navSaveT = null;
 const LOGO_URL = './logo.png';

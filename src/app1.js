@@ -225,7 +225,7 @@ function updateOrderTotals() {
   const o = curOrder; if (!o) return;
   const base = orderBase(o), total = orderTotal(o), due = total - numVal(o.deposit);
   const sb = $('#sumBase'); if (sb) sb.textContent = money(base) + EG;
-  const sd = $('#sumDue'); if (sd) sd.textContent = money(due) + EG;
+  const sd = $('#sumDue'); if (sd) sd.textContent = due < 0 ? 'مدفوع زيادة ' + money(-due) + EG : money(due) + EG;
   const ti = $('#sheet [data-k="total"]');
   if (ti && !o.totalEdited) ti.value = plain(Math.max(0, base - numVal(o.discount)));
   const rt = $('#resetTotal'); if (rt) rt.hidden = !o.totalEdited;
