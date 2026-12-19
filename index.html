@@ -906,8 +906,8 @@ const FR = [
   ['آخر نسخة على درايف: ', 'Last Drive backup: ']
 ];
 /* ================= ALX — core ================= */
-const BUILD = 'alx-v7';
-const APP_VERSION = 7;
+const BUILD = 'alx-v8';
+const APP_VERSION = 8;
 const NAV_KEY = 'alx.nav';
 let navSaveT = null;
 const LOGO_URL = './logo.png';
@@ -2342,12 +2342,10 @@ function newDelivery() {
     return;
   }
   const d = blankDelivery();
-  if (models.length === 1) {
-    const m = models[0];
-    d.modelId = m.id; d.name = m.name; d.code = m.code;
-    d.color = (m.colors && m.colors[0]) || ''; d.size = (m.sizes && m.sizes[0]) || '';
-    if (m.price) d.price = m.price;
-  }
+  const m = models[0];
+  d.modelId = m.id; d.name = m.name || ''; d.code = m.code || '';
+  d.color = (m.colors && m.colors[0]) || ''; d.size = (m.sizes && m.sizes[0]) || '';
+  if (m.price) d.price = m.price;
   deliveries.push(d);
   Store.put('showroom', d).catch(saveFail);
   openDelivery(d.id);
@@ -2838,7 +2836,7 @@ function wire() {
   $('#fab').addEventListener('click', () => {
     const top = navTop();
     if (top === 'sheet') { addOrderItem(); return; }
-    if (top === 'vModel') { photoTarget = 'model'; navPush(); $('#docChoice').hidden = false; return; }
+    if (top === 'vModel') { photoTarget = 'model'; navPush(); $('#docChoice').hidden = false; updateFab(); return; }
     if (TAB === 'orders') newOrder();
     else if (TAB === 'models' || TAB === 'stock') { showTab('models'); newModel(); }
     else if (TAB === 'showroom') newDelivery();
@@ -2966,6 +2964,7 @@ function wire() {
   });
   $('#delModelSel').addEventListener('change', e => {
     if (!curDel) return;
+    if (!e.target.value) { fillModelSelect(curDel.modelId); return; }
     const m = models.find(x => x.id === e.target.value);
     curDel.modelId = e.target.value;
     curDel.name = m ? (m.name || '') : '';

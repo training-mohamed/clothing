@@ -112,12 +112,10 @@ function newDelivery() {
     return;
   }
   const d = blankDelivery();
-  if (models.length === 1) {
-    const m = models[0];
-    d.modelId = m.id; d.name = m.name; d.code = m.code;
-    d.color = (m.colors && m.colors[0]) || ''; d.size = (m.sizes && m.sizes[0]) || '';
-    if (m.price) d.price = m.price;
-  }
+  const m = models[0];
+  d.modelId = m.id; d.name = m.name || ''; d.code = m.code || '';
+  d.color = (m.colors && m.colors[0]) || ''; d.size = (m.sizes && m.sizes[0]) || '';
+  if (m.price) d.price = m.price;
   deliveries.push(d);
   Store.put('showroom', d).catch(saveFail);
   openDelivery(d.id);

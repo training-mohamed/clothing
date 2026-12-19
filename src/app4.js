@@ -30,7 +30,7 @@ function wire() {
   $('#fab').addEventListener('click', () => {
     const top = navTop();
     if (top === 'sheet') { addOrderItem(); return; }
-    if (top === 'vModel') { photoTarget = 'model'; navPush(); $('#docChoice').hidden = false; return; }
+    if (top === 'vModel') { photoTarget = 'model'; navPush(); $('#docChoice').hidden = false; updateFab(); return; }
     if (TAB === 'orders') newOrder();
     else if (TAB === 'models' || TAB === 'stock') { showTab('models'); newModel(); }
     else if (TAB === 'showroom') newDelivery();
@@ -158,6 +158,7 @@ function wire() {
   });
   $('#delModelSel').addEventListener('change', e => {
     if (!curDel) return;
+    if (!e.target.value) { fillModelSelect(curDel.modelId); return; }
     const m = models.find(x => x.id === e.target.value);
     curDel.modelId = e.target.value;
     curDel.name = m ? (m.name || '') : '';
