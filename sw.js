@@ -1,4 +1,4 @@
-const CACHE = 'alx-v4';
+const CACHE = 'alx-v5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon192.png', './icon512.png', './logo.png', './logo_header.png', './favicon32.png', './favicon64.png', './privacy.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()).catch(() => self.skipWaiting()));

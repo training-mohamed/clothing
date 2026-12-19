@@ -457,7 +457,6 @@ html[dir="ltr"] .brand h1{letter-spacing:0}
   <div class="list" id="orderList"></div>
   <div class="empty" id="orderEmpty" hidden>مفيش أوردرات لسه.<br>دوس على <b>+</b> تحت عشان تضيف أول أوردر.</div>
   <div class="buildline" id="buildLine"></div>
-  <button class="fab" id="fab" aria-label="إضافة">+</button>
 </section>
 
 <section id="tab-models" class="view" hidden>
@@ -725,6 +724,7 @@ html[dir="ltr"] .brand h1{letter-spacing:0}
   </div>
 </div>
 
+<button class="fab" id="fab" aria-label="إضافة">+</button>
 <div class="scrolldiag" id="scrollDiag"></div>
 <div class="pdfprog" id="pdfProg"></div>
 <input id="docInput" type="file" accept="image/*" hidden>
@@ -906,8 +906,8 @@ const FR = [
   ['آخر نسخة على درايف: ', 'Last Drive backup: ']
 ];
 /* ================= ALX — core ================= */
-const BUILD = 'alx-v4';
-const APP_VERSION = 4;
+const BUILD = 'alx-v5';
+const APP_VERSION = 5;
 const NAV_KEY = 'alx.nav';
 let navSaveT = null;
 const LOGO_URL = './logo.png';
@@ -2324,6 +2324,12 @@ function openDelivery(id) {
   if (LANG === 'en') langWalk($('#vDelivery'));
 }
 function newDelivery() {
+  if (!models.length) {
+    alert('ضيف موديل الأول، وبعدين سجّل اللي بيتسلّم للمعرض.');
+    showTab('models');
+    newModel();
+    return;
+  }
   const d = blankDelivery();
   if (models.length === 1) {
     const m = models[0];
@@ -2430,7 +2436,10 @@ function renderPicker(term) {
   const box = $('#pickerList'); if (!box) return;
   const rows = models.filter(m => !term || norm((m.code || '') + ' ' + (m.name || '')).includes(norm(term)));
   if (!rows.length) {
-    box.innerHTML = '<div class="mini" style="padding:16px 2px">' + (models.length ? 'مفيش موديل مطابق.' : 'مفيش موديلات لسه. ضيف الموديل من تبويب الموديلات الأول.') + '</div>';
+    box.innerHTML = '<div class="mini" style="padding:16px 2px">' + (models.length ? 'مفيش موديل مطابق.' : 'مفيش موديلات لسه. ضيف موديل الأول عشان تقدر تحطه في الأوردر.') + '</div>'
+      + (models.length ? '' : '<button class="add" id="pickAddModel" style="margin:6px 0 4px">+ إضافة موديل</button>');
+    const b = $('#pickAddModel');
+    if (b) b.addEventListener('click', () => { $('#picker').hidden = true; showTab('models'); newModel(); });
     return;
   }
   box.innerHTML = rows.map(m =>

@@ -104,6 +104,12 @@ function openDelivery(id) {
   if (LANG === 'en') langWalk($('#vDelivery'));
 }
 function newDelivery() {
+  if (!models.length) {
+    alert('ضيف موديل الأول، وبعدين سجّل اللي بيتسلّم للمعرض.');
+    showTab('models');
+    newModel();
+    return;
+  }
   const d = blankDelivery();
   if (models.length === 1) {
     const m = models[0];
@@ -210,7 +216,10 @@ function renderPicker(term) {
   const box = $('#pickerList'); if (!box) return;
   const rows = models.filter(m => !term || norm((m.code || '') + ' ' + (m.name || '')).includes(norm(term)));
   if (!rows.length) {
-    box.innerHTML = '<div class="mini" style="padding:16px 2px">' + (models.length ? 'مفيش موديل مطابق.' : 'مفيش موديلات لسه. ضيف الموديل من تبويب الموديلات الأول.') + '</div>';
+    box.innerHTML = '<div class="mini" style="padding:16px 2px">' + (models.length ? 'مفيش موديل مطابق.' : 'مفيش موديلات لسه. ضيف موديل الأول عشان تقدر تحطه في الأوردر.') + '</div>'
+      + (models.length ? '' : '<button class="add" id="pickAddModel" style="margin:6px 0 4px">+ إضافة موديل</button>');
+    const b = $('#pickAddModel');
+    if (b) b.addEventListener('click', () => { $('#picker').hidden = true; showTab('models'); newModel(); });
     return;
   }
   box.innerHTML = rows.map(m =>
