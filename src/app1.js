@@ -114,7 +114,7 @@ function stockClick(e) {
 function stockChange(e) {
   const inp = e.target.closest('[data-q]'); if (!inp) return;
   stockSet(inp.dataset.q, inp.dataset.c || '', inp.dataset.s || '', inp.value);
-  refreshStock();
+  if (TAB === 'stock') renderStock();
 }
 function refreshStock() {
   if (TAB === 'stock') renderStock();
@@ -227,7 +227,7 @@ function updateOrderTotals() {
   const sb = $('#sumBase'); if (sb) sb.textContent = money(base) + EG;
   const sd = $('#sumDue'); if (sd) sd.textContent = money(due) + EG;
   const ti = $('#sheet [data-k="total"]');
-  if (ti && !o.totalEdited) ti.value = money(Math.max(0, base - numVal(o.discount)));
+  if (ti && !o.totalEdited) ti.value = plain(Math.max(0, base - numVal(o.discount)));
   const rt = $('#resetTotal'); if (rt) rt.hidden = !o.totalEdited;
   const note = $('#orderTotNote');
   if (note) note.textContent = o.totalEdited

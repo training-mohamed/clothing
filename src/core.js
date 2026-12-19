@@ -1,6 +1,6 @@
 /* ================= ALX — core ================= */
-const BUILD = 'alx-v1';
-const APP_VERSION = 1;
+const BUILD = 'alx-v2';
+const APP_VERSION = 2;
 const NAV_KEY = 'alx.nav';
 let navSaveT = null;
 const LOGO_URL = './logo.png';
@@ -56,6 +56,7 @@ function money(n) {
   return (neg ? '-' : '') + parts.join('.');
 }
 function moneyShow(v) { const s = String(v == null ? '' : v).trim(); if (!s) return ''; return money(s); }
+function plain(n){ const v=Math.round(numVal(n)*100)/100; return (Math.round(v)===v)? String(Math.round(v)) : v.toFixed(2); }
 const EG = ' ج.م';
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }

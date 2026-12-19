@@ -422,7 +422,7 @@ html[dir="ltr"] .brand h1{letter-spacing:0}
 <div id="headwrap">
   <div class="appbar"><div class="in">
     <div class="brand">
-      <img class="logo" id="logoImg" width="42" height="42" alt="شعار الشركة" src="">
+      <img class="logo" id="logoImg" width="40" height="40" alt="شعار الشركة" src="./logo_header.png">
       <div style="min-width:0">
         <h1 id="companyName">ALX</h1>
         <div class="sub" id="countLabel">إدارة الموديلات والمخزون والأوردرات</div>
@@ -889,8 +889,8 @@ const FR = [
   ['آخر نسخة على درايف: ', 'Last Drive backup: ']
 ];
 /* ================= ALX — core ================= */
-const BUILD = 'alx-v1';
-const APP_VERSION = 1;
+const BUILD = 'alx-v2';
+const APP_VERSION = 2;
 const NAV_KEY = 'alx.nav';
 let navSaveT = null;
 const LOGO_URL = './logo.png';
@@ -946,6 +946,7 @@ function money(n) {
   return (neg ? '-' : '') + parts.join('.');
 }
 function moneyShow(v) { const s = String(v == null ? '' : v).trim(); if (!s) return ''; return money(s); }
+function plain(n){ const v=Math.round(numVal(n)*100)/100; return (Math.round(v)===v)? String(Math.round(v)) : v.toFixed(2); }
 const EG = ' ج.م';
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -2062,7 +2063,7 @@ function stockClick(e) {
 function stockChange(e) {
   const inp = e.target.closest('[data-q]'); if (!inp) return;
   stockSet(inp.dataset.q, inp.dataset.c || '', inp.dataset.s || '', inp.value);
-  refreshStock();
+  if (TAB === 'stock') renderStock();
 }
 function refreshStock() {
   if (TAB === 'stock') renderStock();
@@ -2175,7 +2176,7 @@ function updateOrderTotals() {
   const sb = $('#sumBase'); if (sb) sb.textContent = money(base) + EG;
   const sd = $('#sumDue'); if (sd) sd.textContent = money(due) + EG;
   const ti = $('#sheet [data-k="total"]');
-  if (ti && !o.totalEdited) ti.value = money(Math.max(0, base - numVal(o.discount)));
+  if (ti && !o.totalEdited) ti.value = plain(Math.max(0, base - numVal(o.discount)));
   const rt = $('#resetTotal'); if (rt) rt.hidden = !o.totalEdited;
   const note = $('#orderTotNote');
   if (note) note.textContent = o.totalEdited
@@ -2454,7 +2455,7 @@ async function handleDocFiles(files) {
 }
 function applyLogo() {
   const src = logoSrc();
-  const h = $('#logoImg'); if (h) h.src = src;
+  const h = $('#logoImg'); if (h) h.src = lsGet(K.logo) || './logo_header.png';
   const c = $('#coLogoImg'); if (c) { c.src = src; c.hidden = false; }
 }
 /* ================= backup ================= */
@@ -2606,7 +2607,7 @@ async function pdfRenderOrder(o) {
   newPage();
   const headImg = await pdfLoadImg(logoSrc());
   if (headImg && headImg.width) {
-    const lw = Math.min(CW, 520);
+    const lw = Math.min(CW, 340);
     const lh = Math.round(headImg.height * lw / headImg.width);
     ctx.drawImage(headImg, Math.round((W - lw) / 2), y, lw, lh);
     y += lh + 8;
@@ -2737,7 +2738,8 @@ function settingsRefresh() {
   if (l) l.value = lowLimit();
   const custom = lsGet(K.logo);
   const img = $('#coLogoImg');
-  if (img) { img.src = custom || LOGO_URL; img.hidden = !custom; }
+  if (img) { img.src = custom || LOGO_URL; img.hidden = false; }
+  const del = $('#coLogoDel'); if (del) del.hidden = !custom;
 }
 async function storageInfo() {
   const box = $('#spaceInfo'); if (!box) return;

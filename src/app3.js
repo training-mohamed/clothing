@@ -147,7 +147,7 @@ async function pdfRenderOrder(o) {
   newPage();
   const headImg = await pdfLoadImg(logoSrc());
   if (headImg && headImg.width) {
-    const lw = Math.min(CW, 520);
+    const lw = Math.min(CW, 340);
     const lh = Math.round(headImg.height * lw / headImg.width);
     ctx.drawImage(headImg, Math.round((W - lw) / 2), y, lw, lh);
     y += lh + 8;
@@ -278,7 +278,8 @@ function settingsRefresh() {
   if (l) l.value = lowLimit();
   const custom = lsGet(K.logo);
   const img = $('#coLogoImg');
-  if (img) { img.src = custom || LOGO_URL; img.hidden = !custom; }
+  if (img) { img.src = custom || LOGO_URL; img.hidden = false; }
+  const del = $('#coLogoDel'); if (del) del.hidden = !custom;
 }
 async function storageInfo() {
   const box = $('#spaceInfo'); if (!box) return;

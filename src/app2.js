@@ -252,6 +252,6 @@ async function handleDocFiles(files) {
 }
 function applyLogo() {
   const src = logoSrc();
-  const h = $('#logoImg'); if (h) h.src = src;
+  const h = $('#logoImg'); if (h) h.src = lsGet(K.logo) || './logo_header.png';
   const c = $('#coLogoImg'); if (c) { c.src = src; c.hidden = false; }
 }
