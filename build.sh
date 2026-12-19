@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
   echo "</head>"
   cat src/body.html
   echo "<script>"
-  cat src/dict.js src/core.js src/nav.js src/cam.js src/dp.js src/pdf.js src/drive.js src/lang.js \
+  cat src/dict.js src/core.js src/nav.js src/cam.js src/decorate.js src/dp.js src/pdf.js src/drive.js src/lang.js \
       src/app1.js src/app2.js src/app3.js src/app4.js
   echo "</script>"
   echo "</body>"
