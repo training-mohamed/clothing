@@ -69,6 +69,7 @@ function openPhoto(i) {
   $('#viewerImg').src = m.photos[i];
   navPush();
   $('#viewer').hidden = false;
+  updateFab();
 }
 
 /* ================= showroom ================= */
@@ -210,6 +211,7 @@ function openPicker(i) {
   renderPicker('');
   navPush();
   $('#picker').hidden = false;
+  updateFab();
   setTimeout(() => { const el = $('#pickerSearch'); if (el) el.focus(); }, 120);
 }
 function renderPicker(term) {

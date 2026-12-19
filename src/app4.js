@@ -9,6 +9,12 @@ function onItemInput(e) {
   }
   updateOrderTotals(); saveSoon();
 }
+function addOrderItem() {
+  if (!curOrder) return;
+  curOrder.items.push(blankItem());
+  renderOrderItems(); updateOrderTotals(); saveSoon();
+  openPicker(curOrder.items.length - 1);
+}
 function wire() {
   $$('.tabbtn').forEach(b => b.addEventListener('click', () => { saveNow(); showTab(b.dataset.tab); }));
 
@@ -22,6 +28,9 @@ function wire() {
   $('#backDel').addEventListener('click', () => navBack());
 
   $('#fab').addEventListener('click', () => {
+    const top = navTop();
+    if (top === 'sheet') { addOrderItem(); return; }
+    if (top === 'vModel') { photoTarget = 'model'; navPush(); $('#docChoice').hidden = false; return; }
     if (TAB === 'orders') newOrder();
     else if (TAB === 'models' || TAB === 'stock') { showTab('models'); newModel(); }
     else if (TAB === 'showroom') newDelivery();
@@ -80,12 +89,7 @@ function wire() {
       renderOrderItems(); updateOrderTotals(); saveSoon();
     }
   });
-  $('#addItemBtn').addEventListener('click', () => {
-    if (!curOrder) return;
-    curOrder.items.push(blankItem());
-    renderOrderItems(); updateOrderTotals(); saveSoon();
-    openPicker(curOrder.items.length - 1);
-  });
+  $('#addItemBtn').addEventListener('click', addOrderItem);
   $('#statusSeg').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !curOrder) return;
     curOrder.status = b.dataset.st;
@@ -120,7 +124,7 @@ function wire() {
   $('#sizeIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addChip('size'); } });
   $('#modelColors').addEventListener('click', e => { const b = e.target.closest('[data-delcolor]'); if (b) delChip('color', b.dataset.delcolor); });
   $('#modelSizes').addEventListener('click', e => { const b = e.target.closest('[data-delsize]'); if (b) delChip('size', b.dataset.delsize); });
-  $('#addPhotoBtn').addEventListener('click', () => { photoTarget = 'model'; navPush(); $('#docChoice').hidden = false; });
+  $('#addPhotoBtn').addEventListener('click', () => { photoTarget = 'model'; navPush(); $('#docChoice').hidden = false; updateFab(); });
   $('#modelPhotos').addEventListener('click', e => {
     const d = e.target.closest('[data-delphoto]');
     if (d && curModelObj) {
@@ -199,7 +203,7 @@ function wire() {
   $('#coPhone').addEventListener('input', e => lsSet(K.phone, e.target.value));
   $('#coAddr').addEventListener('input', e => lsSet(K.addr, e.target.value));
   $('#lowStock').addEventListener('change', e => { lsSet(K.low, e.target.value); renderTab(); });
-  $('#coLogoPick').addEventListener('click', () => { photoTarget = 'logo'; navPush(); $('#docChoice').hidden = false; });
+  $('#coLogoPick').addEventListener('click', () => { photoTarget = 'logo'; navPush(); $('#docChoice').hidden = false; updateFab(); });
   $('#coLogoDel').addEventListener('click', () => {
     try { localStorage.removeItem(K.logo); } catch (e) {}
     applyLogo(); settingsRefresh();

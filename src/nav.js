@@ -3,12 +3,22 @@ const VIEWS = ['#tab-orders', '#tab-models', '#tab-stock', '#tab-showroom', '#ta
 function showView(sel) {
   VIEWS.forEach(v => { const el = $(v); if (el) el.hidden = (v !== sel); });
   window.scrollTo(0, 0);
+  updateFab();
+}
+function updateFab() {
+  const fb = $('#fab'); if (!fb) return;
+  const top = navTop();
+  let show = true;
+  if (top === 'settings' || top === 'vDelivery' || top === 'cam' || top === 'docChoice' ||
+      top === 'viewer' || top === 'picker' || top === 'driveList') show = false;
+  if (!top && TAB === 'accounts') show = false;
+  fb.hidden = !show;
+  try { fb.setAttribute('aria-label', top === 'sheet' ? 'إضافة موديل للأوردر' : top === 'vModel' ? 'إضافة صورة' : 'إضافة'); } catch (e) {}
 }
 function showTab(name) {
   TAB = name;
   $$('.tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   showView('#tab-' + name);
-  const fb = $('#fab'); if (fb) fb.hidden = (name === 'accounts');
   try { renderTab(); } catch (e) { console.warn(e); }
   saveNav();
 }
